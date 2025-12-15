@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RAFlats E Wallet dan Riwayat</title>
+
+<style>
+:root{
+  --orange:#ee4d2d;
+  --orange2:#ff6a3d;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --shadow:0 12px 30px rgba(0,0,0,.08);
+  --shadow2:0 18px 50px rgba(0,0,0,.18);
+  --radius:18px;
+  --radius2:22px;
+  --success:#16a34a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,Segoe UI,Roboto,Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+.container{width:min(1180px,92vw);margin:auto}
+header{
+  position:sticky;
+  top:0;
+  z-index:500;
+  background:linear-gradient(90deg,var(--orange2),var(--orange));
+  color:white;
+}
+.headerinner{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:220px;
+}
+.brand img{
+  width:70px;
+  height:70px;
+  border-radius:16px;
+  background:rgba(255,255,255,.18);
+  padding:6px;
+}
+.brand .title{font-weight:900;font-size:18px}
+.brand .sub{font-size:12px;opacity:.9}
+main{padding:18px 0 60px}
+#productlist{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:14px;
+}
+.card h3{margin:10px 0 4px;font-size:15px}
+.price{color:var(--orange);font-weight:900}
+.button{
+  margin-top:8px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,var(--orange2),var(--orange));
+  color:white;
+  font-weight:900;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container headerinner">
+    <div class="brand">
+      <img src="logo.png" alt="RAFlats">
+      <div>
+        <div class="title">RAFlats</div>
+        <div class="sub">Flat Shoes Collection</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="productlist"></div>
+</main>
+
+<script>
+function rupiah(n){
+  return "Rp " + n.toLocaleString("id-ID");
+}
+
+const products = [
+  {id:1,name:"Ballerina Flats",price:179000,img:"ballerinaflats.jpeg"},
+  {id:2,name:"Pointy Toe Flats",price:189000,img:"pointytoeflats.jpeg"},
+  {id:3,name:"Mary Jane Flats",price:199000,img:"maryjaneflats.jpeg"},
+  {id:4,name:"Loafers",price:229000,img:"loafers.jpeg"},
+  {id:5,name:"Mules",price:189000,img:"mules.jpeg"},
+  {id:6,name:"Slingback",price:209000,img:"slingback.jpeg"},
+  {id:7,name:"Noemi Mary Jane",price:239000,img:"noemimaryjane.jpeg"},
+  {id:8,name:"Dolce Mules",price:249000,img:"dolcemules.jpeg"},
+  {id:9,name:"Cleo Slingback",price:259000,img:"cleoslingback.jpeg"},
+  {id:10,name:"Moscow Flats",price:269000,img:"moscowflats.jpeg"}
+];
+
+const list=document.getElementById("productlist");
+products.forEach(p=>{
+  list.innerHTML+=`
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <div class="price">${rupiah(p.price)}</div>
+      <button class="button">Detail</button>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
